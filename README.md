@@ -1,14 +1,16 @@
-# ⚔️ Elemental Chaos
+# Elemental Chaos
 
-> *"Before your world was named, four gods held it together. Then, in a single night without a name — they fell."*
+> *"Five lights. A circle. Each distinct: fire, water, wind, root, and something at the center that held them all in place."*
 
-**Elemental Chaos** is a browser-based 2D action-platformer built entirely with vanilla JavaScript and the HTML5 Canvas API — no frameworks, no game engines, no external dependencies. It features a rich lore-driven world, a multi-zone metroidvania map, a deep real-time combat system, hand-crafted parallax environments, a cutscene engine, multi-phase boss battles, and two distinct endings depending on how thoroughly you play.
+**Elemental Chaos** is a browser-based 2D action-platformer built entirely with vanilla JavaScript and the HTML5 Canvas API — no frameworks, no game engines, no external dependencies. It is a metroidvania / soulslike hybrid: interconnected zones, stamina-gated combat, bonfire-style rest points, multi-phase bosses with pre-fight dialogue, and a death penalty that makes enemies permanently harder after your first mistake.
+
+**Genre:** Metroidvania / action platformer with soulslike elements. Closest in feel to Hollow Knight.
 
 ---
 
 ## Table of Contents
 
-1. [How to Play](#how-to-play)
+1. [How to Run](#how-to-run)
 2. [Game Overview & Lore](#game-overview--lore)
 3. [World Map & Zones](#world-map--zones)
 4. [Controls](#controls)
@@ -36,41 +38,55 @@
 
 ---
 
-## How to Play
+## How to Run
 
-The game uses ES Modules (`type="module"`), which most browsers support using a served over HTTP. A loading bar animates on entry, then the title screen appears. Press any key to begin.
+The game uses native ES Modules and **cannot be opened directly from the filesystem** (browsers block module imports on `file://` origins). Serve it with any local HTTP server:
+
+```bash
+npx serve elemental_chaos_final
+```
+
+Then open `http://localhost:3000` in any modern browser (Chrome, Firefox, Edge). A loading bar animates on entry, the title screen appears, and the game begins on any key press.
 
 ---
 
 ## Game Overview & Lore
 
-The world has been destroyed. Four elemental gods — **the God of Flame, the God of the Deep, the Lord of Storms, and the Mother of Roots** — once kept the Chaos at bay. In a single nameless night, all four fell. The Chaos consumed their realms. One Cathedral survives, for reasons unknown.
+The world was not destroyed by gods. It was destroyed by scholars.
 
-You wake inside it.
+A sect called **Les Briseurs** spent generations studying the void between elements — the space where no spirit dwelled. They found something there: a presence they named **Le Vide Primordial**, older than creation. They performed a ritual in the Cathedral's catacombs to pull it through, believing they were extracting raw energy they could shape.
 
-Your goal: traverse four elemental zones, defeat the guardian of each, collect their severed heads, and place them on the **Great Sealed Door** inside the Cathedral. What lies beyond the door depends on how far you're willing to go.
+What came through was **Le Dieu du Chaos** — the God of Chaos. It did not destroy them. It fulfilled them. The four most devoted Briseurs were fused with the elements they had sought to master, stripped of their humanity, and left as the **Elemental Guardians**: bound, suffering, powerful in all the wrong ways. The most faithful became the **Chosen of Chaos**. The rest became nothing.
+
+The God then spread outward and did something worse than burning the world — it made people forget what the world had been.
+
+Five elemental spirits once kept the world in balance through the **Accord Primordial**. Now four of them are imprisoned in bodies the God gave them. The fifth — Balance itself — dispersed into the Cathedral stone, into a hidden artifact, and into someone who found it and then stopped moving because she was afraid of what she might do with it.
+
+That someone is **Lunaire**. She is waiting in the Cathedral when you arrive. You do not remember how you got there. No one does.
+
+Your path: find the four Elemental Echoes (fragments of the spirits too small for the God to bind), earn their dungeon keys, collect four divine artifacts, free the four Guardians, and close the door the Briseurs opened — properly, from the inside.
 
 ---
 
 ## World Map & Zones
 
-The world is divided into 13 interconnected zones. The minimap in the top-right corner shows the 5 main zones (Cathedral + 4 elemental). Hidden zones do not appear on the minimap.
+The world has 13 interconnected zones. The minimap in the top-right shows 5 main zones (Cathedral + 4 elemental). All other zones are hidden from the minimap.
 
 | Zone | Type | Description |
 |------|------|-------------|
-| **Cathedral** | Hub | Starting point. Contains Lunaire the NPC, the Great Sealed Door, Moonfire rest point, and a secret pillar. |
-| **Fire** | Elemental | Volcanic caverns with lava glows and molten platforms. Home of the **Guardian of the Flame**. |
-| **Water** | Elemental | Sunken flooded halls. Home of the **Sovereign of the Abyss**. |
-| **Air** | Elemental | Sky islands and storm clouds. Home of the **Lord of Storms**. |
-| **Plants** | Elemental | Deep root forests and overgrown ruins. Home of the **Mother of Roots**. |
-| **Ruins** | Secret | Accessible from the Cathedral. Decrepit outer district with zombie enemies and a hidden book. |
-| **Hut** | Secret | A bookseller's hut. Contains the Librarian NPC who translates the Ancient Codex. |
-| **Chaos** | Late-game | Fractured void-like realm. Home of the **Chosen of Chaos** (penultimate boss). |
-| **Corrupt** | True Ending Only | The void behind reality. Home of the **God of Chaos** (true final boss). |
-| **Dungeon Fire** | Secret Dungeon | Hidden behind a dungeon key. Contains the **Ancient Serpent** and the **Divine Lance**. |
-| **Dungeon Water** | Secret Dungeon | Contains the **Ancient Golem** and the **Divine Shield**. |
-| **Dungeon Air** | Secret Dungeon | Contains the **Corrupted Dragon** and the **Divine Armor**. |
-| **Dungeon Plants** | Secret Dungeon | Contains a **true form of Lunaire** and the **Lunar Artifact**. |
+| **Cathedral** | Hub | Starting point. Lunaire, the Bookseller's Hut nearby, the Great Sealed Door, a Moonfire, and a secret pillar. |
+| **Fire** | Elemental | Volcanic caverns. Home of the **Guardian of the Flame** (the fire spirit, bound). |
+| **Water** | Elemental | Sunken flooded halls. Home of the **Sovereign of the Abyss** (the water spirit, bound). |
+| **Air** | Elemental | Sky islands and storms. Home of the **Lord of Storms** (the air spirit, bound). |
+| **Plants** | Elemental | Deep root forests. Home of the **Mother of Roots** (the root spirit, bound). |
+| **Ruins** | Secret | Reached through the Cathedral. Contains the **Ancient Codex** — the Briseurs' research text. |
+| **Hut** | Secret | The Bookseller's hut. The Archivist NPC, who can read the Codex and explain the lore. |
+| **Chaos** | Late-game | Fractured void realm. Home of the **Chosen of Chaos** (penultimate boss). |
+| **Corrupt** | True Ending only | The catacombs where the ritual happened. Home of the **God of Chaos** (true final boss). |
+| **Dungeon Fire** | Secret Dungeon | Behind the Flame Echo's key. Contains the **Ancient Serpent** and the **Divine Lance**. |
+| **Dungeon Water** | Secret Dungeon | Behind the Tidal Echo's key. Contains the **Ancient Golem** and the **Divine Shield**. |
+| **Dungeon Air** | Secret Dungeon | Behind the Wind Echo's key. Contains the **Corrupted Dragon** and the **Divine Armor**. |
+| **Dungeon Plants** | Secret Dungeon | Behind the Root Echo's key. Contains **Lunaire's true form** and the **Lunar Artifact** (the fifth element, the Accord's center). |
 
 ---
 
@@ -80,189 +96,166 @@ The world is divided into 13 interconnected zones. The minimap in the top-right 
 |-----|--------|
 | `←` / `A` | Move left |
 | `→` / `D` | Move right |
-| `↑` / `W` / `Z` | Jump (up to 2 times — double jump) |
+| `↑` / `W` / `Z` | Jump (double jump available) |
 | `Shift` | Dash (costs stamina, grants invincibility frames) |
 | `Space` / `J` | Attack |
 | `↑` + Attack | Upward attack |
 | `↓` + Attack | Downward attack |
 | `K` | Parry |
-| `E` / `F` | Interact (talk to NPCs, activate portals, pick up items) |
-| `R` | Heal HP (costs mana) |
-| `T` | Regenerate Mana (costs HP) |
+| `E` / `F` | Interact (NPCs, portals, items, levers) |
+| `R` | Spend mana to heal HP |
+| `T` | Spend HP to restore mana |
 | `Tab` / `I` | Open inventory |
-| `Enter` / `E` | Confirm in inventory / advance dialogue |
 
 ---
 
 ## Combat System
 
-Combat is real-time and deeply layered:
+Combat is real-time. Stamina governs attacks, dashes, and parries — run out and you cannot dash or parry, which makes most bosses lethal.
 
-**3-Hit Combo System:** Attacks chain into a three-strike combo. Each strike is stronger than the last:
+**3-Hit Combo:** Attacks chain into a three-strike combo. Each strike escalates:
 - Hit 1: base damage, normal reach
 - Hit 2: 120% damage, slightly extended reach
-- Hit 3: 170% damage, extended reach + **knockback** — launches enemies backward
+- Hit 3: 170% damage, extended reach + knockback
 
-The combo window closes after ~42 frames of inactivity. You can queue the next hit while the previous swing is still animating by pressing Attack during active frames.
+The combo window lasts ~42 frames. You can queue the next hit while still swinging — the game holds your input and fires it the frame the previous swing clears.
 
-**Directional Attacks:** Holding Up or Down before attacking changes the hitbox shape and position entirely. This is especially important for fighting flying bosses (Lord of Storms) or enemies on different vertical planes.
+**Directional Attacks:** Holding Up or Down before attacking changes the hitbox shape entirely. Essential for flying bosses and enemies on different platforms.
 
-**Parry:** Pressing K activates a brief parry window. A successful parry reflects projectiles and staggers enemies. The **Divine Shield** extends this window by 8 frames.
+**Parry:** A brief window that reflects projectiles and staggers enemies. The Divine Shield extends this window by 8 frames. Against Lunaire (true form), a parry in phase 3 freezes her for a full 3 seconds — the only real breathing room in that fight.
 
-**Dash:** Dashes grant full invincibility during their duration. They cost stamina. Back-to-back dashes aren't possible — there's a cooldown.
+**Dash:** Full invincibility during the dash frames. Fixed cooldown — cannot be spammed.
 
-**Stamina:** Governs attacks, parries, and dashes. Regenerates automatically after a short delay. Running out means slower, weaker attacks.
-
-**HP ↔ Mana Exchange:** `R` spends mana to heal HP. `T` spends HP to restore mana. This creates a living, risky resource loop during fights.
+**HP / Mana Exchange:** `R` trades mana for HP. `T` trades HP for mana. This creates a resource loop that forces decisions mid-fight, especially during bosses.
 
 ---
 
 ## Progression & Items
 
-Items are stored in a persistent inventory accessible via `Tab`. Weapons can be equipped/unequipped. Armour effects are always-on once collected.
-
 | Item | Source | Effect |
 |------|--------|--------|
-| **Fallen Sword** | Starting item | 20 base damage. The default blade. |
-| **Pillar Sword** | Hit the Cathedral pillar 15 times | 35 damage. Hidden easter egg weapon. |
-| **Divine Lance** | Dungeon Fire — Ancient Serpent | 45 damage, extended reach, lance-shaped hitbox, 3 mana per swing. |
-| **Divine Shield** | Dungeon Water — Ancient Golem | 15 damage, +8 parry frames, 50% damage absorption on parry. |
-| **Divine Armor** | Dungeon Air — Corrupted Dragon | +50 max HP, 20% damage reduction at all times. |
-| **Lunar Artifact** | Dungeon Plants — True Lunaire | Ranged projectile weapon. Hold Space to rapid-fire moonlight shards. |
-| **Ancient Codex** | Found in the Ruins | Lore item. Unlocks the Librarian's dialogue path. |
-| **Boss Heads × 4** | Drop from elemental bosses | Placed on the Cathedral door to break the seal. |
+| **Fallen Sword** | Starting item | 20 base damage |
+| **Pillar Sword** | Hit the Cathedral pillar 15 times | 35 damage |
+| **Divine Lance** | Dungeon Fire — Ancient Serpent | 45 damage, long reach, narrow lance hitbox, 3 mana/swing |
+| **Divine Shield** | Dungeon Water — Ancient Golem | 15 damage, +8 parry frames |
+| **Divine Armor** | Dungeon Air — Corrupted Dragon | +50 max HP, 20% damage reduction always active |
+| **Lunar Artifact** | Dungeon Plants — Lunaire true form | Ranged projectile mode. Hold Space to fire moon fragments. |
+| **Ancient Codex** | Ruins — Ancient Remains | Lore item. Unlocks the Archivist's full dialogue path. |
+| **Guardian Remnants x4** | Drop from each elemental boss | Placed on the Cathedral door to break the seal. |
 
 ---
 
 ## Bosses
 
-Every zone boss has a **pre-fight dialogue**, **multi-phase transitions**, and unique AI patterns. All main bosses drop a severed head item and trigger a post-kill cutscene.
+All bosses have pre-fight dialogue, post-death lines that play before the cutscene fires, and individually tuned phase transition thresholds. Phase transitions each have their own damage multiplier — there is no generic system.
 
 | Boss | Zone | HP | Phases | Notes |
 |------|------|----|--------|-------|
-| Guardian of the Flame | Fire | 1000 | 2 | Fires projectiles, charges, phase 2 adds flame bursts |
-| Sovereign of the Abyss | Water | 1100 | 2 | Wraith phasing, ranged water blasts |
-| Lord of Storms | Air | 1050 | 2 | Flying boss — requires upward attacks |
-| Mother of Roots | Plants | 1200 | 2 | Heaviest HP, summons vine tendrils |
-| Ancient Serpent | Dungeon Fire | 1400 | 2 | Drops Divine Lance |
-| Ancient Golem | Dungeon Water | 1700 | 2 | Drops Divine Shield |
-| Corrupted Dragon | Dungeon Air | 1500 | 3 | Flying, drops Divine Armor |
-| Lunaire (True Form) | Dungeon Plants | Secret | 2 | Drops Lunar Artifact |
-| Chosen of Chaos | Chaos | 1800 | 3 | Penultimate boss. Reacts to whether you carry all 4 divine weapons |
-| God of Chaos | Corrupt | 3200 | 4 | True final boss. Only accessible with all 4 divine weapons |
+| Guardian of the Flame | Fire | 1100 | 2 | Phase 2 at 60% HP. Lava pool spawns in phase 2. |
+| Sovereign of the Abyss | Water | 1000 | 2 | Phase 2 at 55% HP. Reduced wraith invincibility window. |
+| Lord of Storms | Air | 950 | 2 | Flying boss. Phase 2 wind pushes player sideways. |
+| Mother of Roots | Plants | 1050 | 2 | Phase 2 at 45% HP. Triple root spikes + arena floor zones. |
+| Ancient Serpent | Dungeon Fire | 1600 | 2 | Parrying during its charge stuns it. Drops Divine Lance. |
+| Ancient Golem | Dungeon Water | 1400 | 2 | Raises a stone guard that absorbs hits and knocks player back. Blue GUARD indicator when blocking. Drops Divine Shield. |
+| Corrupted Dragon | Dungeon Air | 1350 | 3 | Phase 3 at 25% HP — breath becomes continuous, erratic. Drops Divine Armor. |
+| Lunaire (True Form) | Dungeon Plants | 1800 | 3 | Hardest optional fight. Lunar shield every 30s. Moonfields slow movement. Phase 3: no knockback, 18-24 frame cooldowns, parry = 3s freeze. Drops Lunar Artifact. |
+| Chosen of Chaos | Chaos | 2000 | 3 | Cannot be knocked back at any phase. Phase 3 at 30% HP: 10-22 frame cooldowns — relentless. |
+| God of Chaos | Corrupt | 2800 | 4 | True final. Phase 4 at 15% HP: attacks slow down. Every 20s the boss stops entirely for 4 seconds (gold shimmer visual). |
 
 ---
 
 ## The Two Endings
 
-**Bad Ending:** Defeat the Chosen of Chaos without all 4 divine weapons. The Chaos is suppressed — but not destroyed. The world endures in ruin.
+**Bad Ending:** Defeat the Chosen of Chaos without all 4 divine weapons. The God of Chaos is quieted but not gone. The door is sealed, not closed. The world breathes unevenly without guidance. Lunaire meets you at the steps. The work continues.
 
-**True Ending:** Collect all 4 divine weapons (Lance, Shield, Armor, Lunar Artifact) by defeating the 4 secret dungeon bosses. The Chosen of Chaos acknowledges your arsenal. After defeating them, the **Corrupt zone** becomes accessible, leading to the God of Chaos — the true final boss at 3200 HP across 4 phases. Defeating it restores balance to the world and unlocks the true ending cutscene.
+**True Ending:** Collect all 4 divine weapons (Lance, Shield, Armor, Lunar Artifact) from the four secret dungeons. After defeating the Chosen, the **Corrupt zone** opens — the catacombs where the ritual happened, the diagram still drawn on the floor. You raise all five artifacts together (including Lunaire's) and close the door from the inside. The God of Chaos returns to the void willingly. The Accord reassembles. Lunaire watches the moon return from the Cathedral steps.
 
 ---
 
 ## Secrets & Hidden Content
 
-- **The Pillar:** In the Cathedral, there is an unremarkable stone pillar. Hit it 15 times with any weapon and it cracks open, revealing the **Pillar Sword**.
-- **Neutral Spirits:** Each elemental zone contains a special neutral-type enemy (green accent). If you *spare* it (kill all its marked target enemies without harming the neutral itself), it gives you a **Dungeon Key** to that zone's secret dungeon.
-- **The Ruins & the Book:** Accessible via a hidden portal. The Ancient Codex found here unlocks extended Librarian dialogue.
-- **Lunaire's True Form:** Defeating the secret dungeon in the Plants zone triggers a hidden boss fight against Lunaire herself. She drops the Lunar Artifact and is central to the true ending.
-- **Lunaire's Rescue:** If your HP drops below 20 in the Fire zone after meeting Lunaire in the Cathedral, a special rescue cutscene triggers automatically.
-- **The Hut:** A small hidden zone containing the Librarian NPC, who translates the Ancient Codex and provides lore about the world's history.
-- **Moonfires:** Two rest points per elemental zone (one per dungeon). Lighting a Moonfire fully heals you — but respawns all enemies in the zone.
+**The Pillar:** An unmarked stone pillar in the Cathedral. Hit it 15 times — a counter appears at the bottom of the screen after the first hit. At 15 it cracks open and drops the Pillar Sword.
+
+**Elemental Echoes:** Each elemental zone contains a special neutral entity (green accent, `isNeutral: true`). It is surrounded by marked enemies (`isNeutralTarget: true`). Kill all the marked enemies without touching the Echo itself — it then gives you a dungeon key for that zone's secret dungeon. The keys are called Flame Echo's Key, Tidal Echo's Key, Wind Echo's Key, and Root Echo's Key. You must have unlocked the Archivist's full dialogue first or the Echo cannot communicate.
+
+**The Ruins and the Codex:** A secret zone reached via a portal in the Cathedral. The Ancient Remains object triggers a cutscene when interacted with — no dialogue box, just the cinematic. The Codex unlocks the Archivist's full research interpretation and the per-page lore reveal as each spirit is freed.
+
+**Lunaire's True Form:** After clearing the Plants dungeon, you fight Lunaire herself. She has been alone there for two years with the Lunar Artifact, unable to trust herself with it. Defeating her is the proof she needed that someone else could carry it. She drops the Lunar Artifact and appears at the Cathedral steps afterward.
+
+**Lunaire's Rescue:** If HP drops below 20 in the Fire zone after Lunaire's stage is at 1 or above, a rescue cutscene triggers and restores 60 HP.
+
+**Moonfires:** Two rest points per elemental zone, one per dungeon. First interaction plays a lore cutscene about the fifth element. Subsequent uses are shorter. Both fully restore HP, Mana, and Stamina — and respawn all enemies in the zone.
 
 ---
 
 ## Code Architecture
 
-The game is written as approximately 40 JavaScript ES modules loaded via `import`/`export`. There is zero external dependency. Every system — physics, rendering, AI, sound-less cutscenes — is handwritten.
+The game is approximately 50 JavaScript ES modules, all handwritten. Zero external dependencies.
 
 ---
 
 ### Entry Point & Module System
 
-**`index.html`** is the only HTML file. It contains an animated loading bar (pure CSS + a `setInterval` loop that increments a progress value randomly until 100%), then uses a single `<script type="module">` tag to boot the game:
+`index.html` contains an animated loading bar driven by a `setInterval` that increments a random progress value to 100%, then uses a single `<script type="module">` tag:
 
 ```js
 import('./js/main.js');
 ```
 
-This triggers the browser's native ES module loader. All other files are imported via static `import` statements, creating a dependency graph that the browser resolves. This approach requires no bundler (no Webpack, no Vite) — it works natively in any modern browser.
-
-The `canvas.css` rule `image-rendering: pixelated` is critical: it tells the browser not to anti-alias when scaling up the canvas, preserving the crisp pixel aesthetic.
+This triggers the browser's native ES module loader. All other files are statically imported, forming a dependency graph the browser resolves. No bundler, no build step. The `image-rendering: pixelated` CSS rule prevents the browser from anti-aliasing the canvas on scale-up, preserving the crisp visual style.
 
 ---
 
 ### The Game Loop
 
-**`js/main.js`** is the orchestrator. It uses `requestAnimationFrame` — the browser's native frame scheduler — to drive the game loop at the screen's refresh rate:
+`js/main.js` drives everything via `requestAnimationFrame`:
 
 ```js
 function frame(timestamp) {
   const dt = lastTime === 0 ? 1 : Math.min((timestamp - lastTime) / 16.667, 2);
   lastTime = timestamp;
-  // update...
-  // render...
+  // update → render
   requestAnimationFrame(frame);
 }
-requestAnimationFrame(frame);
 ```
 
-The `dt` (delta time) value is computed as the ratio of elapsed milliseconds to a target frame time of `16.667ms` (60 FPS). It is clamped to a maximum of `2` to prevent the physics simulation from exploding after a tab suspension or battery throttle. This means the game runs correctly at both 60Hz and 120Hz, and doesn't break when the tab loses focus.
-
-The loop calls update systems in strict order — physics → combat → enemies → NPCs → boss → cutscenes — before delegating to the render pipeline.
+`dt` is the ratio of elapsed milliseconds to 16.667ms (one frame at 60fps). Clamped to 2 to prevent physics explosions after tab suspension. The update order is strict: physics → combat → enemies → NPCs → boss → cutscenes → render.
 
 ---
 
 ### Physics Engine
 
-**`js/physics.js`** handles movement, collision detection & resolution, camera, zone transitions, portal interactions, and stat regeneration.
+`js/physics.js` handles movement, collision, camera, zone transitions, portal interactions, and HP/mana regeneration.
 
-**AABB Collision (Solid Platforms):**
-The `resolveAABB` function computes the overlap between the player's bounding box and a solid platform. It calculates penetration depth on both axes and resolves along the *shallower* axis — the minimum translation vector (MTV) approach:
+**Solid platform collision (AABB):** Computes overlap on both axes, resolves along the shallower one — the minimum translation vector approach. Horizontal overlap pushes the player sideways; vertical overlap lands them or bounces them off a ceiling.
 
-```js
-function resolveAABB(pl) {
-  const ox = (hw + pl.w/2) - Math.abs(pcx - plcx);
-  const oy = (hh + pl.h/2) - Math.abs(pcy - plcy);
-  if (ox <= 0 || oy <= 0) return;
-  if (ox < oy) { /* push horizontally */ }
-  else         { /* push vertically, set onGround */ }
-}
-```
-
-**One-Way Platforms:**
-`resolveOneWay` only resolves collision from above. It uses `P.prevY` (the player's Y position from the previous frame) to check whether the player was above the platform last frame. This prevents "snapping" through platforms when jumping up into them. A velocity-scaled tolerance window prevents tunneling at high fall speeds:
+**One-way platforms:** Only resolve from above. Uses `P.prevY` (previous frame position) to confirm the player was above the platform last frame before landing them. A velocity-scaled tolerance window prevents tunneling at high fall speeds:
 
 ```js
 const tolerance = Math.max(4, Math.abs(P.vy) * 0.5 + 4);
 if (P.vy >= 0 && P.prevY <= pl.y + tolerance && P.y >= pl.y - 2) { land(); }
 ```
 
-**Ramp / Slope Collision:**
-`resolveRamp` computes the surface Y at the player's current X using linear interpolation across the ramp's width (`_leftY + t * _rise`). The player lands on a dynamically computed surface height rather than a flat box. Dashing uses a larger tolerance to prevent clipping through steep ramps at speed.
-
-**Camera:**
-The camera uses exponential smoothing — it lerps toward the player's position by 10% each frame:
+**Ramp collision:** Ramps are stored as flat rectangles with two extra fields: `_leftY` (surface height at the left edge) and `_rise` (total vertical change across the width). Each frame, the surface height directly under the player is computed by linear interpolation:
 
 ```js
-CAM.x += (P.x - VW/2 - CAM.x) * 0.10;
-CAM.y += ((P.y - P.h/2) - VH/2 - CAM.y) * 0.10;
+const t = Math.max(0, Math.min(1, (P.x - pl.x) / pl.w));
+const surfaceY = pl._leftY + t * pl._rise;
 ```
 
-This creates the characteristic "lagging camera" feel of classic platformers without jarring snapping. The camera is clamped to the zone bounds so it never shows outside the world.
+The player is snapped to `surfaceY` if they were above it last frame and are now at or below it. 60 tiny snaps per second produces a smooth slope.
 
-**Zone Transitions:**
-Transitions use a two-phase fade: `fadeDir = 1` darkens the screen to black (`fade` → 1), then at peak blackness the zone/position are swapped, and `fadeDir = -1` fades back in. This prevents any visual pop during teleportation.
+**Camera:** Exponential smoothing — lerps 10% toward the player per frame, then clamps to zone bounds.
+
+**Zone transitions:** Two-phase screen fade. At peak black the zone and spawn position swap, then the screen fades back in.
 
 ---
 
 ### Combat System (Code)
 
-**`js/combat.js`** is one of the most architecturally interesting files. It manages the 3-hit combo, directional hitboxes, the lunar projectile weapon, and stamina.
+`js/combat.js` manages the 3-hit combo, directional hitboxes, stamina, the Lunar Artifact projectile mode, and the pillar secret.
 
-**The Combo State Machine:**
-A combo is tracked via `comboStep` (0–2) and a `comboTimer` (combo window countdown). When `comboTimer` expires without a new input, `comboStep` resets to 0. The three steps have distinct parameters:
+**Combo state machine:** Tracked via `comboStep` (0-2) and `comboTimer` (window countdown). Three steps with distinct multipliers:
 
 ```js
 const COMBO_STEPS = [
@@ -272,84 +265,70 @@ const COMBO_STEPS = [
 ];
 ```
 
-**Hit Queueing:**
-If the player presses Attack while still swinging, `comboQueued` is set to `true`. On the very next frame where `P.attacking` clears, the queued hit fires automatically. This makes combat feel responsive — the game *listens* to your inputs even when it can't act on them immediately.
+**Hit queueing:** If the player attacks while still swinging, `comboQueued = true`. The queued hit fires on the first frame `P.attacking` clears. Inputs are never dropped.
 
-**Directional Hitboxes:**
-The hit detection box changes shape entirely based on the attack direction (`isUp()`, `isDown()`, or side). For the Divine Lance, the hitboxes are narrow thrusts; for the base sword, they are wide arcs. Example for the upward lance thrust:
+**Directional hitboxes:** Entirely different box shapes per direction (`isUp()`, `isDown()`, or side). Lance hitboxes are narrow thrusts; sword hitboxes are wide arcs. Knockback from the third combo hit is suppressed for bosses with `boss._noKnockback = true` (Chosen of Chaos at all phases, Lunaire at phase 3).
 
-```js
-if (P.attackDir === 'up' && isLance) {
-  hw = P.w * 1.1;
-  hh = reach * 1.0;
-  hx = P.x + P.facing * P.w * 0.2 - hw/2;
-  hy = P.y - P.h - hh;
-}
-```
-
-All hitbox vs. enemy collision is simple AABB overlap tested in a single pass over the enemy array, using a `Set` to prevent double-hits.
-
-**The Lunar Artifact:**
-When the Lunar Artifact is equipped, the combat system switches entirely to a projectile mode. Holding Space fires lunar fragments at a fixed cooldown. These are pushed into a `projectiles` array (shared with the enemies module for enemy projectiles), processed each frame, and rendered separately.
+**Lunar Artifact mode:** Equipping it replaces the melee system entirely with a hold-to-fire projectile mode at a fixed cooldown. Projectiles enter the shared `projectiles` array alongside enemy projectiles.
 
 ---
 
 ### Enemy AI
 
-**`js/enemies.js`** defines 13 enemy types and a procedural spawning system that places enemies on platforms based on zone geometry.
+`js/enemies.js` defines 13 enemy types and procedurally places them on zone platforms at load time (cached per zone, cleared on Moonfire rest).
 
-**AI State Machine:**
-Each enemy runs a simple FSM with states: `patrol`, `chase`, `attack`, `stunned`, `dead`, and the special `neutral_idle`. Transitions:
-- `patrol` → `chase` when player enters `aggroRange`
-- `chase` → `attack` when player enters `attackRange`
-- any → `stunned` when hit (brief stun timer)
-- any → `dead` when HP reaches 0
+**FSM:** `patrol → chase → attack → stunned → dead`. Flying enemies (`flies: true`) skip ground physics and bounce off zone walls. Special flags per type:
 
-**Special Enemy Behaviours:**
-- `flies: true` — skips ground physics, navigates directly toward the player in 2D space, bounces off zone walls
-- `phases: true` (wraith) — becomes briefly invincible by phasing out of reality, then phasing back in
-- `blocks: true` (skeleton) — randomly activates a block state that absorbs a percentage of incoming damage
-- `splits: true` (fragment) — on death, spawns two smaller `grunt` enemies via `_spawnFragments`
-- `drains: true` (corruption) — on successful hit, transfers HP from the player to itself
-- `ranged: true` (ember) — fires a projectile instead of closing to melee range
-- `chargeSpeed` (beast) — can enter a charge state, sprinting at 2× speed toward the player
+- `phases` (wraith) — briefly invincible by phasing
+- `blocks` (skeleton) — randomly absorbs a hit
+- `splits` (fragment) — spawns two grunt enemies on death
+- `drains` (corruption) — steals HP from player on hit
+- `ranged` (ember) — fires projectiles instead of closing to melee
+- `chargeSpeed` (beast) — sprint charge state at 2x speed
 
-**Difficulty Scaling:**
-Enemy stats are multiplied by two factors: a per-zone difficulty multiplier (`ZONE_DIFFICULTY`) and a global `enemyStatMultiplier` that doubles (×2) after the player's first non-boss death. This death penalty never stacks — it is a binary modifier that kicks in once and stays.
+**Scaling:** Per-zone difficulty multiplier times a global death penalty multiplier (×2 after first non-boss death, never stacks, never applies to bosses).
 
-**The Neutral Spirit:**
-Each elemental zone contains one `neutral` enemy flagged as `isNeutral: true`. It comes with a group of `isNeutralTarget: true` enemies. The neutral itself never aggros unless attacked. If the player kills all its target enemies without touching the neutral, a callback via `notifyKillNearNeutral` rewards the player with a dungeon key.
+**Elemental Echoes:** Each elemental zone has one `isNeutral: true` entity surrounded by `isNeutralTarget: true` enemies. Kill all targets without hitting the Echo and it gives you the zone's dungeon key.
 
 ---
 
 ### Boss System
 
-**`js/bosses.js`** implements all 10 bosses with individual phase transitions, arena locking, projectile patterns, and death sequences.
+`js/bosses.js` implements all 10 bosses with individual AI functions, per-boss phase thresholds, post-death dialogue, arena locking, and special mechanics.
 
-**Boss Triggering:**
-`checkBossTrigger` runs each frame. When the player crosses a zone-specific X threshold (e.g., x > 7000 in the Fire zone), the boss is instantiated from its definition in `BOSS_DEFS`. The arena is locked: a `_bossGate` solid platform seals behind the player, and `State.dungeonBossLockX` clamps the player's X so they physically cannot back out through walls.
+**Triggering:** `checkBossTrigger` runs every frame. When the player crosses a zone-specific X threshold with all non-neutral enemies dead, the boss spawns. Main-zone bosses seal a physical gate behind the player. Dungeon bosses use `State.dungeonBossLockX` — a coordinate clamp that prevents the player from backing out.
 
-**Phase Transitions:**
-Each boss has `phase` and `maxPhase` fields. When HP drops below 50% (or 33% for 3-phase bosses), the phase increments, a phase-transition line of dialogue fires, and the boss AI pattern escalates. Phase 2+ bosses gain increased aggression, additional attack patterns, and movement speed.
+**Phase transitions:** Each boss stores its own thresholds and damage multipliers:
 
-**Boss AI Patterns (examples):**
-- **Fire Boss:** Melee charges, ground-slam shockwaves, phase 2 adds aerial fire bolts in spread patterns
-- **Air Boss:** Flies freely around the arena, dive-bombs, shoots wind blasts; upward attacks are required to deal damage consistently
-- **Water Boss:** Phases in and out (wraith mechanic), summons water projectiles from off-screen positions
-- **God of Chaos (true final):** 4 phases, 3200 HP, adapts attack patterns every phase; its pre-fight dialogue changes based on whether you acknowledge what hope feels like
+```js
+// Example: fire boss
+p2Threshold: 0.60,  // phase 2 triggers at 60% HP
+p2DamageMult: 1.571 // damage jumps from 14 to 22
+```
 
-**Death & Head Drop:**
-On death, `State.pendingHeadDrop` is set with the boss's associated item ID and position. On the next frame, this is moved to `State.headDrops[zoneId]`, where it persists as a world-space collectible (a bobbing skull emoji with a glowing halo) until the player walks over it and presses `E`.
+The update loop reads these per-boss values instead of a generic system. This allows the Golem to arrive early and the Mother of Roots to arrive late based on their individual design.
+
+**Post-death dialogue:** On death, `hitBoss` immediately sets `State.dialogue` with the boss's `postDeathLines` array (a `_multiSpeaker` dialogue that shows each line's individual speaker name). The `boss_killed` cutscene is delayed in `main.js` until `State.dialogue` clears.
+
+**Boss still visible during death dialogue:** `drawBoss` checks `const deadButTalking = boss.dead && State.dialogue` and keeps rendering the boss at reduced opacity until the dialogue ends.
+
+**Special mechanics:**
+- **Golem blocking:** Cycles a `_blocking` state. Hitting the Golem while it blocks deals zero damage and launches the player backward hard. A visible stone ward raises above the boss with a blue GUARD label.
+- **Lunaire lunar shield:** Absorbs one hit every 30 seconds and reflects a weak shard. `boss._shielded` is set true; `hitBoss` intercepts the damage and returns early if shielded.
+- **Lunaire moonfields:** Floor zones that slow player movement by ~8% per frame while standing in them. Placed deliberately in phases 1-2, randomly in phase 3.
+- **Lunaire no-knockback:** `boss._noKnockback = true` is set in phase 3. `combat.js` checks this before applying knockback velocity.
+- **Chosen no-knockback:** Set at all phases from the AI function.
+- **God of Chaos open window:** Phase 4 stops all attacks for 4 seconds every 20 seconds. `_openWindowTimer > 0` in the AI returns early; a gold shimmer ring renders during the window.
 
 ---
 
 ### State Management
 
-The game uses a simple **module-level singleton** pattern rather than a class hierarchy or reactive framework. Two files own all mutable state:
+Two singleton files own all mutable state.
 
-**`js/state.js`** holds runtime state — the player object `P`, the camera `CAM`, and the `State` object (current zone, title screen phase, dialogue, boss reference, fade state, inventory visibility, cutscene).
+`js/state.js` — runtime state: the player object `P`, camera `CAM`, and `State` (current zone, title screen, dialogue, boss reference, fade, inventory, cutscene).
 
-**`js/gameflags.js`** holds persistent progression state — which bosses are dead, which items are collected, which zones are cleared, death count, dungeon keys, and so on. It uses computed `get` properties for derived booleans:
+`js/gameflags.js` — persistent progression state: boss kills, inventory, zone order, death count, dungeon keys, and so on. Computed getters derive booleans on demand:
 
 ```js
 get allHeadsPlaced() {
@@ -361,65 +340,53 @@ get hasTrueEnding() {
 },
 ```
 
-This means condition checks throughout the codebase (`FLAGS.allHeadsPlaced`, `FLAGS.hasTrueEnding`) are always up-to-date without any subscription or event system. The pattern trades scalability for simplicity — and for a game this size, it's the right trade.
+No subscriptions, no events. Any module imports `{ FLAGS }` and reads or writes immediately. For a single-player game of this scope, the simplicity outweighs the lack of immutability.
 
 ---
 
 ### The Rendering Pipeline
 
-**`js/render/renderer.js`** is the render root. `drawFrame` is called once per animation frame and orchestrates the entire render pipeline in strict layer order:
+`js/render/renderer.js` orchestrates the full render pass each frame:
 
 ```
 DPR transform reset
-  └── World space (scaled + camera-translated)
-        ├── drawBackground()     — solid sky fill
-        ├── drawParallax()       — animated depth layers
-        ├── drawPlatforms()      — terrain
-        ├── drawPortals()        — zone entrances
-        ├── drawBigDoor()        — Cathedral seal
+  └── World space (ZOOM scale + camera translate)
+        ├── drawBackground()      zone sky and atmosphere
+        ├── drawParallax()        per-zone animated depth layers
+        ├── drawPlatforms()       terrain geometry
+        ├── drawPortals()         zone exit markers
+        ├── drawBigDoor()         Cathedral sealed door
         ├── drawNPCs()
         ├── drawMoonfires()
         ├── drawEnemies()
-        ├── drawBoss()
-        ├── drawHeadDrop()       — skull collectibles
+        ├── drawBoss()            stays visible during post-death dialogue
+        ├── drawHeadDrop()        bobbing skull collectible after boss kill
         ├── drawPlayer()
-        ├── drawCombatFX()       — slash arcs, hit sparks
-        └── drawPuzzles()
-  └── Screen space (fixed overlay)
-        ├── drawFade()           — zone transition black
-        ├── drawHUD()            — HP/Mana/Stamina bars, minimap
-        ├── drawBossHUD()        — boss HP bar
+        ├── drawCombatFX()        slash arcs, projectile sparks
+        └── drawPuzzles()         switches, gates, kill counter
+  └── Screen space (fixed overlays)
+        ├── drawFade()            zone transition black
+        ├── drawHUD()             HP/Mana/Stamina bars, minimap, zone banner
+        ├── drawBossHUD()         boss HP bar
         ├── drawDialogue()
-        ├── drawDeathScreen()
+        ├── drawDeathScreen()     rotating lore quotes on death
         ├── drawInventory()
-        └── drawCutscene()       — always topmost
+        └── drawCutscene()        always topmost — cannot be interrupted
 ```
 
-**Canvas Setup & HiDPI:**
-`js/canvas.js` reads `window.devicePixelRatio` and scales the canvas's internal resolution accordingly:
+**HiDPI:** `js/canvas.js` reads `window.devicePixelRatio` and scales the internal canvas resolution. Every frame opens with `ctx.setTransform(DPR, 0, 0, DPR, 0, 0)` to prevent blurry text on Retina displays.
 
-```js
-canvas.width  = CW * DPR;
-canvas.height = CH * DPR;
-canvas.style.width  = CW + 'px';  // CSS size stays logical
-```
+**ZOOM system:** The world is in "world units". The canvas renders at 1.75x. Viewport is ~731 units wide, ~411 tall. Camera translates are applied after the zoom scale — one operation converts world to screen.
 
-Then every render frame opens with `ctx.setTransform(DPR, 0, 0, DPR, 0, 0)` to bake the DPR into the transform stack. This is what prevents blurry text and shapes on Retina/4K displays — a common pitfall in Canvas-based games.
+**Parallax:** Per-zone animated layers scroll at different fractions of camera speed. Fire has layered volcanic silhouettes and animated lava glow. Air has drifting cloud bands. Plants has swaying trees. All animation uses `Date.now() / 1000` fed into `Math.sin()`.
 
-**The ZOOM System:**
-The game world is defined in "world units" (pixels at 1:1 scale). The canvas renders at `ZOOM = 1.75×` magnification. The viewport size in world units is thus `CW / ZOOM ≈ 731` units wide and `CH / ZOOM ≈ 411` units tall. The camera subtracts `CAM.x, CAM.y` via `ctx.translate(-CAM.x, -CAM.y)` after applying the zoom, making the whole world → screen coordinate transform a one-liner.
-
-**Parallax System:**
-`js/render/parallax.js` draws per-zone depth layers using different horizontal scroll speeds proportional to camera movement. Far layers scroll at ~20% of camera speed; near layers at ~60%. Each zone has a fully custom parallax implementation with procedural elements — volcanic silhouettes and animated lava glow pulses for Fire, drifting cloud bands for Air, swaying tree silhouettes for Plants, and so on. All animation uses `Date.now() / 1000` as a time parameter passed into `Math.sin()` for smooth oscillation.
-
-**Boss Rendering:**
-Every boss has a unique hand-drawn Canvas renderer in `js/render/boss.js`. Each is constructed from `ctx.fillRect`, `ctx.beginPath`/`ctx.arc`/`ctx.fill` primitives with `ctx.shadowBlur` glow effects and animated using the `t` (time) parameter. For example, the Fire Boss has an animated lava pool drawn beneath it, a pulsating fire crown, and phase-2 cracks across its armour rendered with jagged `lineTo` paths.
+**Boss rendering:** Every boss has a unique Canvas renderer in `js/render/boss.js` — procedural shapes, `shadowBlur` glow effects, phase-aware visuals. Lunaire's renderer adds moonfield floor zones, a shield ring when `boss._shielded`, and cracked energy lines in phase 3.
 
 ---
 
 ### Input System
 
-**`js/input.js`** uses a simple key-down/up dictionary:
+`js/input.js` uses a key-state dictionary:
 
 ```js
 export const K = {};
@@ -427,120 +394,132 @@ window.addEventListener('keydown', e => { K[e.code] = true; });
 window.addEventListener('keyup',   e => { K[e.code] = false; });
 ```
 
-Abstraction helpers like `isJump()`, `isAttack()`, `isDash()` map the raw codes to actions and support multiple bindings (e.g., `isJump` accepts `ArrowUp`, `KeyW`, or `KeyZ`). A `Prev` object mirrors the previous frame's action states. The one-shot detection pattern used throughout the game is:
+Helper functions like `isAttack()`, `isDash()`, `isJump()` map codes to actions with multiple bindings. A `Prev` object mirrors last-frame state for one-shot detection:
 
 ```js
-if (isAttack() && !Prev.attack) { /* fire once on keydown */ }
+if (isAttack() && !Prev.attack) { /* fires exactly once on keydown */ }
 Prev.attack = isAttack();
 ```
 
-This prevents held keys from repeatedly triggering single-trigger actions. Arrow keys and gameplay keys have `e.preventDefault()` called on them to stop the browser from scrolling the page.
+Arrow keys and all gameplay keys call `e.preventDefault()` to prevent the browser from scrolling.
 
 ---
 
 ### Zone Architecture
 
-Each zone is a plain JavaScript object defined in its own file under `js/zones/`. A zone contains:
+Each zone is a plain object in `js/zones/`. Key fields:
 
 - `w`, `h` — world dimensions in units
-- `plats` — array of platform/wall objects, built from factory helpers in `constants.js`
-- `portals` — array of portal rectangles with `to`, `tx`, `ty` (destination zone + spawn coordinates), plus optional `keyRequired` or `bossRequired` locks
-- `spawn` — default spawn position
-- `name`, `lore`, `icon`, `acc` — display metadata
-- `mapPos: { col, row }` — position on the minimap grid
-- Optional: `switches`, `gates` (puzzle data), `bigDoor`, `pillar`
+- `plats` — platform array built from factory helpers in `constants.js`
+- `portals` — zone exits with optional `keyRequired` or `bossRequired` locks
+- `spawn` — default spawn point
+- `switches`, `gates` — optional puzzle data
+- `mapPos: { col, row }` — minimap grid position
 
-The `constants.js` helper functions make zone geometry declarative and readable:
+Factory helpers make zone geometry readable:
 
 ```js
 export const sol  = (x,y,w,h)    => ({x,y,w,h,solid:true});
 export const plat = (x,y,w,h=18) => ({x,y,w,h,solid:false});
-export const ramp = (x, leftY, w, rise, thick=22) => ({ _ramp:true, _leftY:leftY, _rise:rise, ... });
-export const ch   = (sx,y,n,sp=280,w=190) =>       // generates n evenly-spaced platforms
+export const ramp = (x,leftY,w,rise,thick=22) => ({ _ramp:true, _leftY:leftY, _rise:rise, ... });
+export const ch   = (sx,y,n,sp=280,w=190) =>
   Array.from({length:n}, (_,i) => plat(sx+i*sp, y, w));
 ```
 
-`groundSlabs` generates the main ground layer with optional holes (used for pits, traps, and underground access shafts) by sorting the holes array and slicing the ground into solid segments around them.
+`groundSlabs` generates the main floor with optional holes by sorting pit positions and slicing solid segments between them.
 
 ---
 
 ### Cutscene Engine
 
-**`js/cutscenes.js`** implements a self-contained cinematic system for named story events. Each cutscene has:
+`js/cutscenes.js` implements a phase-based cinematic system. Each cutscene definition has a `drawScene(cs)` function, a `dialogueLines` array, fade and scene durations, and an optional `onComplete` callback.
 
-- A **background color** and **accent color**
-- A **drawScene(cs)** function — called each frame during the `'scene'` phase, animating custom graphics (star fields, cathedral silhouettes, etc.) using `Date.now()`-based time
-- An array of **dialogue lines** with `speaker` labels, advanced by pressing `E`/`Space`
-- A phase state machine: `fade_in → scene → dialogue → fade_out → done`
+**Phase state machine:** `fade_in → scene → dialogue → fade_out → done`.
 
-Cutscenes are triggered via `triggerCutscene(type, data)` which sets `State.cutscene`. The `updateCutscene(dt)` function advances the phase timer each frame, advancing lines on input and clearing `State.cutscene` on completion. Crucially, **cutscene rendering runs after all other draws** in the pipeline — including above the death screen — so they cannot be interrupted.
+**Chapter-driven visuals:** The `world_intro` cutscene is the most complex. It skips the auto-scene phase and uses `cs._lineIdx` (synced from `_dialogueIndex` in the update loop) to switch visual chapters as the player advances dialogue. Each of the 8 lines has its own animated scene:
 
-Defined cutscene events:
-- `world_intro` — first launch, animated cathedral silhouette with narrator text
-- `lunaire_rescue` — triggered at low HP in the Fire zone
-- `boss_killed` — fires after each of the 4 elemental boss deaths
-- `book_found` — after collecting the Ancient Codex
-- `door_open` — when all 4 heads are placed on the Cathedral door
-- `final_cutscene` — bad or true ending, selected by `State.pendingFinalCutscene`
+- Chapter 0: Five elemental orbs orbiting in harmony
+- Chapter 1: The full Accord network, all five connected
+- Chapter 2: Hooded Briseur figures gathering in the catacombs
+- Chapter 3: The ritual circle drawing itself, energy beams, the void pulse
+- Chapter 4: The rift tearing open, the orbs dimming and retreating
+- Chapter 5: A white flash — the lights scatter in all directions
+- Chapter 6: Near-darkness, drifting elemental sparks, the breathing void
+- Chapter 7: Cathedral interior — the player sprite standing before the open door
+
+`cs._chapterT` resets to 0 on each line advance, giving each chapter its own local animation timeline.
+
+**Post-death lines:** Boss death dialogue uses a `_multiSpeaker` field on `State.dialogue` so each line can display its own speaker name independently.
+
+Named cutscene events: `world_intro`, `lunaire_rescue`, `boss_killed` (with `postDeathLines`), `book_found`, `door_open`, `true_path`, `final_bad`, `final_true`.
 
 ---
 
 ### Puzzle System
 
-**`js/puzzles.js`** manages lever/gate puzzles found in the secret dungeons. A zone can define a `switches` array and a `gates` array. Gates have two modes:
+`js/puzzles.js` manages switch/gate puzzles in the four secret dungeons. Each dungeon has a `switches` array and a `gates` array.
 
-**Standard mode** (`requireSwitches`): All listed switch IDs must be activated in any order. When the last required switch is flipped, the gate opens.
+**Standard mode** (`requireSwitches`): All listed switches active in any order unlocks the gate.
 
-**Sequential mode** (`requiredOrder`): Switches must be activated in an exact sequence. The system tracks progress through the sequence by counting how many of the ordered switches are currently activated. If the player activates a switch that is *in* the sequence but is *not* the next expected one, the entire sequence resets and a dialogue hint fires:
+**Sequential mode** (`requiredOrder`): Switches must be activated in exact order. Progress is tracked by counting activated switches in the sequence. Activating a switch out of order resets all progress for that gate and fires a hint message:
 
 ```js
 function _isBlockedBySequence(z, swId) {
-  const progress = order.filter(sid => z.switches.find(s => s.id === sid)?.activated).length;
+  const progress = order.filter(sid =>
+    z.switches.find(s => s.id === sid)?.activated
+  ).length;
   const expected = order[progress];
-  if (order.includes(swId) && swId !== expected) return gate; // wrong order
+  if (order.includes(swId) && swId !== expected) return gate;
 }
 ```
 
-Gate state is synced to the corresponding `_gateId` platform's `solid` property each frame, making a gate opening immediately physically traversable.
+Gate solidity is synced to the corresponding `_gateId` platform's `solid` field every frame. No `_bossGate` exclusion — all gates including the final dungeon gate respond to the puzzle system.
 
 ---
 
 ### Moonfire (Rest Points)
 
-**`js/moonfire.js`** implements the game's rest-point mechanic, inspired by Dark Souls bonfires. Moonfires are fixed-position objects per zone. Interacting with a lit (or unlit) Moonfire:
+`js/moonfire.js` implements bonfire-style rest points. Each zone has 1-2 Moonfires at fixed positions. Interacting:
 
-1. Fully restores HP, Mana, and Stamina
-2. Marks the Moonfire as permanently lit (persisted in `FLAGS.bonfires`)
-3. **Respawns all enemies in the current zone** by deleting the zone's enemy cache entry, forcing re-generation on the next `getZoneEnemies()` call
+1. First time: triggers a lore dialogue about the fifth element (moonlight reaching where other elements cannot)
+2. Subsequent times: shorter "the Chaos does not stay quiet" confirmation
+3. Both: fully restore HP, Mana, Stamina — and respawn all enemies in the zone
 
-The tension between "I need to heal" and "all enemies come back" is the core risk-reward loop of exploration.
+The respawn is immediate: `zoneEnemyCache.delete(zoneId)` forces re-generation on the next `getZoneEnemies()` call. The tension between healing and enemy restoration is the core exploration risk-reward.
 
 ---
 
 ### The Flag System
 
-**`js/gameflags.js`** is a flat singleton object that tracks every meaningful game event. It is imported by nearly every module and is the single source of truth for progression. Key design decisions:
+`js/gameflags.js` is a flat singleton imported by nearly every module. Key design decisions:
 
-- **`Set` for visited zones and dungeon keys** — O(1) membership checks via `has()`
-- **Computed getters** — `allHeadsPlaced`, `hasTrueEnding`, `enemyStatMultiplier` are derived live from underlying data, so there's never a risk of a cached boolean being stale
-- **`_cutscene*` flags** — prefixed with underscore to signal they are one-shot internal markers, not game state
-- **`deathPenaltyActive`** — a boolean that is set to `true` on first non-boss death and never reverts, ensuring the player permanently faces ×2 enemy stats as a consequence of dying carelessly
+`Set` for dungeon keys and visited zones — O(1) membership checks. Computed `get` properties for derived state that can never go stale:
+
+```js
+get allHeadsPlaced() {
+  const h = this.bossHeadsPlaced;
+  return h.fire && h.water && h.air && h.plants;
+},
+get hasTrueEnding() {
+  return this.divineCount >= 4;
+},
+get enemyStatMultiplier() {
+  return this.deathPenaltyActive ? 2.0 : 1.0;
+},
+```
+
+`deathPenaltyActive` is set true on first non-boss death and never reverts. Bosses are not affected — they have fixed stats.
 
 ---
 
 ## Technology Choices
 
-**Why vanilla JavaScript with no framework or engine?**
-The game demonstrates that a full-featured action-platformer is achievable with the browser's built-in capabilities. Using Phaser, Unity WebGL, or similar would have hidden the complexity of the systems described above. Every system here — the physics solver, the renderer, the AI state machine, the cutscene engine — is explicitly implemented and visible in the source code.
+**Vanilla JS, no engine:** Every system — physics solver, renderer, AI, cutscene engine — is explicitly implemented. Using Phaser or Unity WebGL would hide this complexity. The codebase is readable start to finish.
 
-**Why HTML5 Canvas 2D (not WebGL)?**
-WebGL offers GPU-accelerated rendering and is necessary for 3D or large sprite counts. For a 2D game at 1280×720 rendering procedural pixel art with Canvas primitives, the 2D context is more than sufficient and dramatically simpler to work with. There are no shaders to maintain, no vertex buffers to bind. `ctx.fillRect`, `ctx.arc`, and `ctx.shadowBlur` are expressive enough to build every visual in the game.
+**Canvas 2D, not WebGL:** At 1280x720 with procedural pixel art, the 2D context is sufficient and far simpler. No shaders, no vertex buffers. `ctx.fillRect`, `ctx.arc`, and `ctx.shadowBlur` build every visual in the game.
 
-**Why ES Modules (native browser imports)?**
-Native ES Modules provide code splitting and encapsulation without a bundler. Each module explicitly declares its public interface via `export` and its dependencies via `import`. This makes the dependency graph readable and prevents accidental global state pollution. The downside (no support for `file://` origins without a flag) is minor for a project intended to run via a local server or web host.
+**Native ES Modules, no bundler:** Each module declares its public interface explicitly. The dependency graph is visible and readable. Requires a local HTTP server (`npx serve`) — `file://` origins block module imports.
 
-**Why `requestAnimationFrame` with delta time?**
-`setInterval` at a fixed rate will drift and jitter. `requestAnimationFrame` is synchronized to the display's refresh rate and pauses automatically when the tab is backgrounded, preventing physics from running ahead while invisible. The delta-time normalization (`elapsed / 16.667`) makes all game logic frame-rate independent — the game feels identical at 60Hz and 144Hz.
+**`requestAnimationFrame` with delta time:** Synchronized to the display refresh rate, pauses when the tab is backgrounded, frame-rate independent via `elapsed / 16.667`. Runs identically at 60Hz and 144Hz.
 
-**Why a flat singleton for state (`FLAGS`, `State`, `P`)?**
-For a single-player game of this scope, a reactive architecture (Redux, signals, etc.) would add ceremony without benefit. The singleton pattern means any module can import `{ FLAGS }` and immediately read or write progression state. The computed getters on `FLAGS` provide the "derived state" benefits of more complex patterns without their complexity. The tradeoff — no immutability, no time-travel debugging — is acceptable here.
+**Flat singletons for state:** `FLAGS`, `State`, `P`. Any module imports and reads/writes immediately. Computed getters provide derived state without subscriptions. The tradeoff — no immutability — is acceptable for a single-player game of this scope.
